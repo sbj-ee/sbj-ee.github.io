@@ -73,7 +73,8 @@ class Page(HTMLParser):
 
 for required in ("index.html", "about/index.html", "tags/index.html", "404.html",
                  "atom.xml", "index.xml", "sitemap.xml", "robots.txt",
-                 "katex/katex.min.css"):
+                 "katex/katex.min.css", "sj-mark.svg", "favicon.ico", "favicon-16x16.png",
+                 "favicon-32x32.png", "apple-touch-icon.png"):
     if not (OUT / required).is_file():
         fail(f"Missing required output: {required}")
 
@@ -120,6 +121,10 @@ for path in sorted(OUT.rglob("*")):
                 fail(f"{path.relative_to(OUT)}: external CSS resource {match}")
             else:
                 check_local(path, match)
+    if path.suffix == ".svg":
+        for url in re.findall(r'(?:href\s*=\s*["\']|url\(\s*["\']?)([^"\')>]+)', text):
+            if is_external(url):
+                fail(f"{path.relative_to(OUT)}: external SVG resource {url}")
     if path.suffix == ".xml":
         try:
             tree = ET.parse(path)

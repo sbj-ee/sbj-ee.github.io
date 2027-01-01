@@ -13,7 +13,11 @@
   {{- if ne .Kind "404" }}
   <link rel="canonical" href="{{ .Permalink }}">
   {{- end }}
-  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="{{ "favicon-32x32.png" | relURL }}" type="image/png" sizes="32x32">
+  <link rel="icon" href="{{ "favicon-16x16.png" | relURL }}" type="image/png" sizes="16x16">
+  <link rel="icon" href="{{ "sj-mark.svg" | relURL }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}" sizes="180x180">
   <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
   <link rel="stylesheet" href="{{ "css/syntax.css" | relURL }}">
   <link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}">
@@ -28,7 +32,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="wrap">
     <header class="site-header">
-      <a class="site-title" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+      <a class="site-title" href="{{ "/" | relURL }}"><img class="site-mark" src="{{ "sj-mark.svg" | relURL }}" alt="" width="40" height="40"><span class="site-wordmark"><span class="site-name">Stephen Johnson</span> <span class="site-role">ENGINEER</span></span></a>
       <nav aria-label="Main">
         <a href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>Posts</a>
         <a href="{{ "/tags/" | relURL }}"{{ if in (slice "taxonomy" "term") .Kind }} aria-current="page"{{ end }}>Tags</a>
