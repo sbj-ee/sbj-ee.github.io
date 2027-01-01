@@ -11,8 +11,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages-${github.ref}
-  cancel-in-progress: ${github.event_name == 'pull_request'}
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   HUGO_VERSION: 0.174.0
@@ -72,7 +72,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${steps.deployment.outputs.page_url}
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy
         id: deployment
