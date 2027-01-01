@@ -1,0 +1,13 @@
+{{- $post := . -}}
+{{- if .Params.tags }}
+<ul class="tags" aria-label="Tags">
+  {{- range .Params.tags }}
+    {{- $name := lower (printf "%s" .) -}}
+    {{- range ($post.Site.GetPage "/tags").Pages }}
+      {{- if eq (lower .Title) $name }}
+      <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
+      {{- end }}
+    {{- end }}
+  {{- end }}
+</ul>
+{{- end }}

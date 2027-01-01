@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- if not hugo.IsServer }}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'self'; form-action 'none'">
+  {{- end }}
+  <meta name="referrer" content="no-referrer">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else if eq .Kind "404" }}Page not found | {{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ .Description | default site.Params.description }}">
+  <meta name="color-scheme" content="light dark">
+  {{- if ne .Kind "404" }}
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{- end }}
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "css/syntax.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}">
+  {{- with site.Home.OutputFormats.Get "atom" }}
+  <link rel="alternate" type="application/atom+xml" title="{{ site.Title }} (Atom)" href="{{ .Permalink }}">
+  {{- end }}
+  {{- with site.Home.OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }} (RSS)" href="{{ .Permalink }}">
+  {{- end }}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="site-title" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+      <nav aria-label="Main">
+        <a href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>Posts</a>
+        <a href="{{ "/tags/" | relURL }}"{{ if in (slice "taxonomy" "term") .Kind }} aria-current="page"{{ end }}>Tags</a>
+        <a href="{{ "/about/" | relURL }}"{{ if eq .RelPermalink "/about/" }} aria-current="page"{{ end }}>About</a>
+      </nav>
+    </header>
+    <main id="main">
+      {{- block "main" . }}{{ end }}
+    </main>
+    <footer class="site-footer">
+      <p>© Stephen B. Johnson</p>
+      <p><a href="{{ "/atom.xml" | relURL }}">Atom feed</a> · <a href="{{ "/index.xml" | relURL }}">RSS feed</a></p>
+    </footer>
+  </div>
+</body>
+</html>

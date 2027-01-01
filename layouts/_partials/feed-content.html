@@ -1,0 +1,7 @@
+{{- $c := string .Content -}}
+{{- $root := strings.TrimSuffix "/" (string site.BaseURL) -}}
+{{- $fragment := print "\x24{1}=\x22" .Permalink "#" -}}
+{{- $absolute := print "\x24{1}=\x22" $root "/" "\x24{2}" -}}
+{{- $c = replaceRE "(href|src)=\x22#" ($fragment | safeHTML) $c -}}
+{{- $c = replaceRE "(href|src)=\x22/([^/])" ($absolute | safeHTML) $c -}}
+{{- $c }}

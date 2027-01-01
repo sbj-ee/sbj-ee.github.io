@@ -1,0 +1,14 @@
+{{- with . }}
+<ol class="post-list">
+  {{- range . }}
+  <li>
+    <h2><a href="{{ .Permalink }}">{{ .Title }}</a>{{ if .Draft }} <span class="draft-label">Draft</span>{{ end }}</h2>
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time> · {{ .ReadingTime }} min read</p>
+    {{- with .Description }}<p class="description">{{ . }}</p>{{ end }}
+    {{ partial "tags.html" . }}
+  </li>
+  {{- end }}
+</ol>
+{{- else }}
+<p class="empty">No posts have been published yet. Subscribe to the <a href="{{ "/atom.xml" | relURL }}">Atom feed</a> to get new ones.</p>
+{{- end }}

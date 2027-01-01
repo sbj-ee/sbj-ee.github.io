@@ -1,0 +1,16 @@
+{{- $d := .Destination -}}
+{{- $u := urls.Parse $d -}}
+{{- if not (or $u.Scheme $u.Host) -}}
+  {{- if hasPrefix $d "#" -}}
+    {{- $d = printf "%s%s" .Page.Permalink $d -}}
+  {{- else if hasPrefix $d "/" -}}
+    {{- $d = absURL $d -}}
+  {{- else -}}
+    {{- with .Page.Resources.Get $d -}}
+      {{- $d = .Permalink -}}
+    {{- else -}}
+      {{- $d = printf "%s%s" .Page.Permalink $d -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $d }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>

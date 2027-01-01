@@ -1,0 +1,44 @@
+baseURL = "https://sbj-ee.github.io/"
+locale = "en-us"
+defaultContentLanguage = "en"
+title = "Stephen Johnson, Engineer"
+timeZone = "America/Chicago"
+enableRobotsTXT = true
+buildDrafts = false
+buildFuture = false
+buildExpired = false
+preserveTaxonomyNames = true
+
+[params]
+  description = "Notes on electronics, software, and engineering."
+  author = "Stephen Johnson"
+
+[taxonomies]
+  tag = "tags"
+
+[outputs]
+  home = ["html", "atom", "rss"]
+  page = ["html"]
+  section = ["html"]
+  taxonomy = ["html"]
+  term = ["html"]
+
+[mediaTypes."application/atom+xml"]
+  suffixes = ["xml"]
+
+[outputFormats.atom]
+  mediaType = "application/atom+xml"
+  baseName = "atom"
+  isPlainText = false
+
+[markup.highlight]
+  noClasses = false
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['$$', '$$'], ['\[', '\]']]
+    inline = [['$$', '$$'], ['$', '$'], ['\(', '\)']]
