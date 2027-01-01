@@ -1,0 +1,12 @@
+{{ define "main" }}
+<h1>Tags</h1>
+{{- with .Pages }}
+<ul class="tag-index">
+  {{- range (sort . "Title") }}
+  <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a> <span class="meta">{{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }}</span></li>
+  {{- end }}
+</ul>
+{{- else }}
+<p class="empty">No tags yet. Tags will appear here when posts are published.</p>
+{{- end }}
+{{ end }}

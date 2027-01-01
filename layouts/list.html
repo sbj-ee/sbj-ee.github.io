@@ -1,0 +1,6 @@
+{{ define "main" }}
+<h1>{{ if eq .Kind "term" }}{{ .LinkTitle }}{{ else }}{{ .Title }}{{ end }}</h1>
+{{- if eq .Kind "term" }}<p class="meta">Posts with this tag</p>{{ end }}
+{{ partial "post-list.html" (sort (where .Pages "Section" "posts") "Date" "desc") }}
+{{- if eq .Kind "term" }}<p class="back"><a href="{{ "/tags/" | absURL }}">← All tags</a></p>{{ end }}
+{{ end }}

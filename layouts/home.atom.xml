@@ -1,0 +1,26 @@
+{{- $posts := first 20 (sort (where site.RegularPages "Section" "posts") "Date" "desc") -}}
+{{- $updated := time "2026-12-31T00:00:00Z" -}}
+{{- with sort (where site.RegularPages "Section" "posts") "Lastmod" "desc" }}{{- $updated = (index . 0).Lastmod }}{{- end -}}
+{{ printf "<?xml version=%q encoding=%q?>" "1.0" "utf-8" | safeHTML }}
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US">
+  <title>{{ site.Title }}</title>
+  <subtitle>{{ site.Params.description }}</subtitle>
+  <id>{{ site.Home.Permalink }}</id>
+  <link href="{{ site.Home.Permalink }}" rel="alternate" type="text/html" />
+  <link href="{{ "/atom.xml" | absURL }}" rel="self" type="application/atom+xml" />
+  <updated>{{ $updated.UTC.Format "2006-01-02T15:04:05Z" }}</updated>
+  <author><name>Stephen Johnson</name></author>
+  <rights>© Stephen B. Johnson</rights>
+  {{- range $posts }}
+  <entry>
+    <title>{{ .Title }}</title>
+    <id>{{ .Permalink }}</id>
+    <link href="{{ .Permalink }}" rel="alternate" type="text/html" />
+    <published>{{ .PublishDate.UTC.Format "2006-01-02T15:04:05Z" }}</published>
+    <updated>{{ .Lastmod.UTC.Format "2006-01-02T15:04:05Z" }}</updated>
+    {{- with .Description }}<summary type="text">{{ . }}</summary>{{ end }}
+    {{- range .Params.tags }}<category term="{{ . }}" />{{ end }}
+    <content type="html">{{ partial "feed-content.html" . }}</content>
+  </entry>
+  {{- end }}
+</feed>
